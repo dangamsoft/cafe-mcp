@@ -14,7 +14,7 @@ CAFE engine. Your AI writes the reading in the user's language.
 
 > **Why not just ask the LLM?** A general model improvises the chart: the same birth data gives a different
 > Day Master on different days, and solar-term boundaries, hidden stems and luck cycles are routinely wrong.
-> cafe-mcp calculates them with an engine built since 2019: solar terms to the second, birthplace longitude,
+> cafe-mcp calculates them with the CAFE engine: solar terms to the second, birthplace longitude,
 > historical time zones and daylight saving. Same input, same chart, every time.
 
 ---
