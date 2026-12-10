@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased (server)
+
+- New `year_boundary: "dongji_junggi"`: the year changes at the winter solstice (동지) and each month starts at its
+  middle term (중기: 동지, 대한, 우수 ...) instead of the solar term (절기). The luck-cycle start age is counted to the
+  middle term as well. `basis.month_boundary` says which rule was used. The default (`ipchun`, solar terms) is unchanged.
+- `year_boundary` is now accepted by every tool that takes a birth (luck cycles, calendar, reading context and the plan
+  tools), so a person charted with `dongji` gets the same basis everywhere. Before, only `saju_chart` took it.
+
 ## 2.1.1 (2026-11-22)
 
 - Fixed on the server: choosing the early Rat hour (`zi_hour: "early"`, 조자시) now moves births from the start of the

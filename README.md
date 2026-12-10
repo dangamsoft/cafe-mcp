@@ -97,7 +97,9 @@ Values come back in Korean with Hanja; pass `lang="en"` for English term names.
 
 Calculation basis (every `saju_chart` result also returns it as `basis`): the year changes at Lichun (입춘), the month
 at each solar term, birth times are corrected to the birthplace longitude, and Korean daylight-saving years are
-taken out automatically. The Rat hour (子時) defaults to `zi_hour: "early"` (조자시): the day changes when the Rat hour
+taken out automatically. Pass `year_boundary: "dongji"` to change the year at the winter solstice (동지), or
+`"dongji_junggi"` to also start each month at its middle term (중기), which moves the luck-cycle start age too.
+Use the same value in every tool for that person. The Rat hour (子時) defaults to `zi_hour: "early"` (조자시): the day changes when the Rat hour
 starts. Pass `zi_hour: "late"` (야자시) to keep a birth before midnight on the same day.
 
 ## Principles

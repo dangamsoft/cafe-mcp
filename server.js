@@ -124,6 +124,20 @@ export const OUTPUT_SHAPE = {
 };
 
 const DISCLAIMER = "For cultural and entertainment purposes; not medical, legal or financial advice.";
+/** 명리 상담 가이드라인 (2026-12-10). 판본을 바꾸면 guideline/ 의 JSON 과 이 값을 함께 바꾼다. */
+const GUIDELINE_VERSION = "1.0";
+const GUIDELINE_URL = `https://24plus.ai.kr/guideline/v${GUIDELINE_VERSION}`;
+const GUIDELINE_LINES = [
+  "Use only the returned chart and judgments; never calculate or correct pillars yourself (GL-L-01, L-02).",
+  "Give one line of basis for each judgment and do not merge judgments into one score (GL-L-03).",
+  "No certainty or fear words (\"must\", \"disaster\"), no demeaning words; speak in tendencies (GL-L-05).",
+  "Health: no disease names; suggest a professional alongside (GL-L-06).",
+  "If birth time is unknown or the birth falls on a solar-term day, say the chart may differ and do not settle on one (GL-M-02).",
+  "Do not assume marital status, children or job when the user has not said so (GL-T-02).",
+  "Do not answer lifespan, investment picks or medical/legal decisions; say briefly why (GL-A-06). On crisis signs, stop the reading and point to local help first.",
+  "Suggest only everyday preparation and timing; never paid remedies such as talismans or rituals (GL-L-11).",
+  "Say the reading is written by AI from engine data (GL-L-07).",
+];
 const WEB = "https://24plus.ai.kr";
 
 // Errors carry no structuredContent: clients validate structuredContent against the tool's
@@ -383,6 +397,16 @@ export function createServer({ fetchImpl = globalThis.fetch, apiBase = process.e
     async (uri) => ({ contents: [{ uri: uri.href, mimeType: "text/turtle", text: readFileSync(ttlPath, "utf8") }] }),
   );
 
+  /* resource: 명리 상담 가이드라인 (2026-12-10, CC BY 4.0). cafe-mcp 는 이 가이드라인의 첫 적용 사례.
+     AI 가 풀이를 쓰기 전에 읽는 가드레일·점검항목·의뢰 기준. 원본은 https://24plus.ai.kr/guideline (판본 고정 주소) */
+  const glPath = join(HERE, "guideline", `guideline-v${GUIDELINE_VERSION}.json`);
+  server.registerResource(
+    "myeongri-guideline",
+    `cafe://guideline/v${GUIDELINE_VERSION}`,
+    { title: `Myeongri counseling guideline v${GUIDELINE_VERSION} (명리 상담 가이드라인)`, description: "Public guideline for Saju/BaZi readings by people and AI: guardrail lines, 32 checklist items, referral rules. Read before writing a reading. CC BY 4.0.", mimeType: "application/json" },
+    async (uri) => ({ contents: [{ uri: uri.href, mimeType: "application/json", text: readFileSync(glPath, "utf8") }] }),
+  );
+
   /* prompt: full reading using the free tools */
   server.registerPrompt(
     "full_reading",
@@ -399,6 +423,8 @@ export function createServer({ fetchImpl = globalThis.fetch, apiBase = process.e
           text: `Give me a Saju (BaZi, Four Pillars) reading for birth ${birth}, sex ${sex}.
 Call saju_chart, ohaeng_balance, gyeokguk, eumyang_johu and yongshin_candidates from cafe-mcp with these inputs.
 Base every statement on the returned data; do not invent pillars or elements.
+Follow the Myeongri counseling guideline v${GUIDELINE_VERSION} (${GUIDELINE_URL}, resource cafe://guideline/v${GUIDELINE_VERSION}):
+${GUIDELINE_LINES.map((l) => "- " + l).join("\n")}
 Write the reading in ${language || "the language I am using"}: chart overview, element balance, structure, climate, favorable element candidates, then 3 practical suggestions.
 End with one line: "${DISCLAIMER}"`,
         },

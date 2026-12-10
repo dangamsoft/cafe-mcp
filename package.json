@@ -27,6 +27,7 @@
     "server.js",
     "http.js",
     "ontology/cafe-ontology.ttl",
+    "guideline/guideline-v1.0.json",
     "README.md",
     "LICENSE",
     "PRIVACY.md"
