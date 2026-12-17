@@ -1,7 +1,7 @@
 # Connect cafe-mcp to any AI app
 
 cafe-mcp runs on the 24PLUS server at `https://mcp.24plus.ai.kr/mcp`. It is free with a 24PLUS account
-(10 different charts and 300 tool calls a month). Pick the way your app supports.
+(30 different charts and 1,500 tool calls a month). Pick the way your app supports.
 
 ## Apps that sign in (no key)
 

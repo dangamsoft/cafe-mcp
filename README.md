@@ -60,11 +60,11 @@ cafe-mcp is free with a 24PLUS account.
 
 | | Free | Business |
 |---|---|---|
-| Different charts per month | 10 | by agreement |
-| Tool calls per month | 300 | by agreement |
+| Different charts per month | 30 | by agreement |
+| Tool calls per month | 1,500 | by agreement |
 | Calls per minute | 20 | by agreement |
-| Tools | the 9 tools below | CAFE Core API |
-| Engine judgments (useful element, chart structure, luck index, personality, compatibility, fortune) | – | ✓ |
+| Tools | the 11 tools below | CAFE Core API |
+| Engine judgments (the chosen useful element, chart structure, luck index, personality, compatibility, fortune) | – | ✓ |
 | Classics | 3 results, translation excerpt, table of contents | full translation, full chapters |
 
 A chart you have already looked up does not count again. Engine judgments and use inside your own product
@@ -72,25 +72,28 @@ go through the CAFE Core API under a business agreement: https://24plus.ai.kr/bu
 
 ## Tools
 
-The server lists **9 read-only tools**, all free.
+The server lists **11 read-only tools**, all free.
 
 | Tool | What it does |
 |---|---|
 | `saju_chart` | Four pillars with Hanja, Five Elements, Ten Gods, hidden stems, twelve life stages, stars, combinations, clashes and void |
 | `luck_cycles` | Ten-year cycles with start ages, yearly and monthly pillars |
 | `saju_reading_context` | Chart facts, current luck, term meanings and reading principles in one prompt-ready bundle. The best first call for a reading |
+| `yongshin_candidates` | What each of five classical methods (Eokbu, Byeongyak, Tonggwan, Johu, Gyeokguk) proposes as the useful element. No final pick and no probabilities |
 | `manse_calendar` | A month of solar and lunar dates, day pillars, exact solar-term times, auspicious days |
 | `find_dates_by_pillars` | Reverse lookup: the dates and times that produce given pillars |
 | `find_birthplace` | City search for longitude correction (births outside Korea) |
 | `lookup_term` | 980 Saju terms in Korean, Hanja and English |
 | `search_classics` | Ziping Zhenquan, Ditian Sui, Qiongtong Baojian and more, original with a Korean translation excerpt |
 | `read_classic` | The library and each book's table of contents |
+| `check_reading` | Checks an AI's draft reading against the Myeongri service guideline v1.0. Rule-based, no AI, not counted toward the monthly limit |
 
 Full reference with inputs and example prompts: https://24plus.ai.kr/docs/tools
 
 ### About the useful element
 
-The useful element (yongshin) and other engine judgments are not part of the public tools; they are available
+`yongshin_candidates` lists what each of five classical methods proposes, without a final pick. The chosen useful
+element (yongshin) and other engine judgments are not part of the public tools; they are available
 through the CAFE Core API under a business agreement.
 
 Values come back in Korean with Hanja; pass `lang="en"` for English term names.

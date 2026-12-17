@@ -2,6 +2,8 @@
 
 ## Unreleased (server)
 
+- Free plan limits raised: 30 different charts and 1,500 tool calls a month (before: 10 and 300). 20 calls a minute is
+  unchanged.
 - New `year_boundary: "dongji_junggi"`: the year changes at the winter solstice (동지) and each month starts at its
   middle term (중기: 동지, 대한, 우수 ...) instead of the solar term (절기). The luck-cycle start age is counted to the
   middle term as well. `basis.month_boundary` says which rule was used. The default (`ipchun`, solar terms) is unchanged.
