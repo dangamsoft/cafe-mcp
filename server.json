@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.dangamsoft/cafe-mcp",
-  "description": "Saju & BaZi (Four Pillars) charts, luck cycles, manseryeok and classics. Free with sign-in.",
+  "description": "Saju (사주팔자) & BaZi charts, 대운, 만세력 and classics. Free with 24PLUS sign-in.",
   "websiteUrl": "https://24plus.ai.kr/mcp",
   "repository": {
     "url": "https://github.com/dangamsoft/cafe-mcp",
     "source": "github"
   },
-  "version": "2.1.1",
+  "version": "2.1.2",
   "remotes": [
     {
       "type": "streamable-http",
@@ -18,7 +18,7 @@
     {
       "registryType": "npm",
       "identifier": "@dangamsoft/cafe-mcp",
-      "version": "2.1.1",
+      "version": "2.1.2",
       "transport": {
         "type": "stdio"
       },
