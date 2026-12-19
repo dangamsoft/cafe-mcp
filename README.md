@@ -19,6 +19,18 @@ CAFE engine. Your AI writes the reading in the user's language.
 
 ---
 
+## 챗GPT로 사주 보는 법 · 사주팔자와 오늘의 운세
+
+| 원하는 결과 | 연결할 서비스 |
+|---|---|
+| 내 사주 풀이, 오늘의 운세, 띠별 운세, 이사하기 좋은 날 | [낭만만세력 ChatGPT 앱](https://chatgpt.com/plugins/plugin_asdk_app_6aed3f8d90648191bdd21d3f75f64c62)에서 **연결**을 선택하세요. [한국어 사용 안내](https://nangmancalendar.com/ai) |
+| 사주팔자 원국, 대운·세운, 만세력 절기 시각, 명리 고전 원문을 구조화된 데이터로 조회 | **24PLUS cafe-mcp**에 연결하고 24PLUS 계정으로 로그인하세요. [연결 방법](docs/guides/connect-from-any-app.md) |
+
+두 서비스는 CAFE 엔진을 사용하지만 연결 방법과 제공 기능이 다릅니다.
+낭만만세력 앱으로 오늘의 운세를 볼 때는 이 npm 패키지나 24PLUS API 키가 필요하지 않습니다.
+
+**Try cafe-mcp in Korean** — “양력 2000년 1월 1일 오후 2시 30분 한국 출생 여성의 사주 원국을 한글과 한자로 보여 줘. 연주와 월주의 기준도 알려 줘.”
+
 ## Quick start
 
 Server URL:
