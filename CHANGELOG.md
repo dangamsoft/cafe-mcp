@@ -10,6 +10,11 @@
 - `year_boundary` is now accepted by every tool that takes a birth (luck cycles, calendar, reading context and the plan
   tools), so a person charted with `dongji` gets the same basis everywhere. Before, only `saju_chart` took it.
 
+## 2.1.2 (2026-12-19)
+
+- Added Korean search terms to the npm and MCP Registry descriptions. The README and bundled connection guide now distinguish the Nangman ChatGPT app from the 24PLUS MCP tools.
+- Includes the v1.0 Myeongri guideline resource and reading prompt updates already on main. The default stdio bridge is unchanged.
+
 ## 2.1.1 (2026-11-22)
 
 - Fixed on the server: choosing the early Rat hour (`zi_hour: "early"`, 조자시) now moves births from the start of the
